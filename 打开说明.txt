@@ -1,0 +1,18 @@
+高彤 · 作品与简历（最终整理包）
+
+目录
+  index.html / style.css / app.js  —— 网页站
+  print.html                        —— PDF 排版页
+  高彤-作品与简历.pdf               —— 已导出 PDF
+  素材/                             —— 页面实际用到的图片与视频
+
+怎么打开网页
+  1. 用 Chrome / Edge 直接打开 index.html
+  或在本文件夹执行：
+     python -m http.server 5180 --bind 127.0.0.1
+     访问 http://127.0.0.1:5180/
+
+说明
+  - 素材路径为 ./素材/
+  - 页面内编辑已关闭（app.js 中 siteEditable = false）
+  - 本包只保留页面引用到的素材，旧成片与 .mov 对比源文件未收录

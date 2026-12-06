@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>高彤｜作品与简历 PDF</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+    background: #0a0a0b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #0a0a0b;
+    color: #ecebe7;
+    font: 11px/1.55 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  img {
+    display: block; width: 100%; height: auto;
+    object-fit: cover; object-position: center; background: #141416;
+  }
+  h1, h2, h3, h4 { margin: 0; font-weight: 700; }
+  p, ul { margin: 0; }
+  ul { padding-left: 1.15em; }
+  li { margin: 0.22em 0; color: #c9c8c3; }
+  /* 整页铺黑；按块断页，每块自带内缩黑边 */
+  .sheet {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    background: #0a0a0b;
+  }
+  .chunk {
+    padding: 12mm 18mm 14mm;
+    background: #0a0a0b;
+    break-after: page;
+    page-break-after: always;
+  }
+  .chunk:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 0 2mm; margin-bottom: 2mm; font-size: 10px; color: #c9c8c3;
+  }
+  .nav b { color: #ecebe7; font-size: 13px; font-weight: 600; }
+  .nav b span { margin-left: 2mm; color: #8f8e89; font-weight: 400; letter-spacing: 0.08em; }
+  .nav .links { display: flex; gap: 6mm; }
+  .nav .talk { color: #ecebe7; }
+
+  .hero {
+    position: relative;
+    height: 255mm;
+    overflow: hidden;
+    margin: 0;
+    background:
+      radial-gradient(55% 65% at 0% 0%, rgba(22, 70, 44, 0.45), transparent 70%),
+      radial-gradient(55% 65% at 100% 100%, rgba(52, 30, 96, 0.4), transparent 70%),
+      #0a0a0b;
+  }
+  .hero-title { position: absolute; inset: 0; margin: 0; pointer-events: none; }
+  .hero-title .line {
+    position: absolute;
+    font-family: "Bahnschrift", "DIN Condensed", "Arial Narrow", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-stretch: 75%;
+    font-weight: 600;
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    color: #ecebe7;
+  }
+  .hero-title .l1 { left: 4mm; top: 12%; font-size: 28mm; z-index: 1; }
+  .hero-title .l2 {
+    left: 50%; bottom: 4%; transform: translateX(-50%);
+    font-size: 28mm; z-index: 3;
+  }
+  .hero-figure {
+    position: absolute; z-index: 2;
+    left: 50%; bottom: 0; transform: translateX(-50%);
+    height: 96%; width: auto !important; max-width: none;
+    object-fit: contain; object-position: center bottom; background: transparent;
+  }
+  .hero-intro {
+    position: absolute; z-index: 4;
+    right: 6mm; top: 42%;
+    width: 48mm; padding-top: 2.5mm;
+    border-top: 1px solid rgba(236,235,231,0.16);
+  }
+  .hero-intro p {
+    font-size: 9.5px; line-height: 1.7; letter-spacing: 0.02em; color: #a9a8a3;
+  }
+  .corner {
+    position: absolute; z-index: 4; bottom: 5mm;
+    display: flex; align-items: center; gap: 2mm;
+    font-size: 8.5px; letter-spacing: 0.12em; color: #a9a8a3;
+  }
+  .corner i { width: 5mm; height: 1px; background: rgba(236,235,231,0.2); display: inline-block; }
+  .c-bl { left: 6mm; }
+  .c-br { right: 6mm; }
+
+  .sec { margin: 0 0 5.5mm; }
+  .sec > h2 {
+    font-size: 18px; letter-spacing: 0.04em; margin-bottom: 3mm;
+    display: flex; align-items: baseline; gap: 2.5mm;
+  }
+  .sec > h2 small {
+    font-size: 11px; font-weight: 500; color: #8f8e89; letter-spacing: 0;
+  }
+  .note { color: #8f8e89; font-size: 10.5px; margin: -1.5mm 0 3mm; }
+
+  .about-stack { display: grid; gap: 3mm; }
+  .about-photo { margin: 0; }
+  .about-photo .frame {
+    border-radius: 2.5mm; overflow: hidden; aspect-ratio: 21 / 9; background: #141416;
+  }
+  .about-photo .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 42% center; }
+  .about-photo figcaption { margin-top: 1.5mm; font-size: 10px; color: #8f8e89; }
+  .about-text .lead {
+    color: #ecebe7; font-size: 13px; line-height: 1.5; margin-bottom: 2.5mm;
+  }
+  .about-text p { color: #c9c8c3; font-size: 11px; line-height: 1.6; margin-bottom: 1.8mm; }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(236,235,231,0.16); }
+  .cols article {
+    padding: 3mm 3.5mm 2mm 0; border-left: 1px solid rgba(236,235,231,0.16);
+  }
+  .cols article:first-child { border-left: 0; padding-left: 0; }
+  .cols article + article { padding-left: 3.5mm; }
+  .cols h3 { font-size: 13px; margin-bottom: 2mm; }
+  .cols p { color: #c9c8c3; font-size: 10.5px; margin-bottom: 1.5mm; }
+  .cols p:last-child { margin-bottom: 0; }
+
+  .film-row {
+    display: grid; grid-template-columns: 8mm 48mm 1fr 16mm;
+    gap: 3.5mm; align-items: start;
+    padding: 3.5mm 0; border-top: 1px solid rgba(236,235,231,0.16);
+    break-inside: avoid;
+  }
+  .film-row:last-of-type { border-bottom: 1px solid rgba(236,235,231,0.16); }
+  .film-row .no { color: #c9c8c3; font-size: 11px; padding-top: 1mm; }
+  .film-row h3 { font-size: 15px; line-height: 1.2; }
+  .film-row .sub { color: #8f8e89; font-size: 10px; margin: 1mm 0 2mm; }
+  .film-row li { font-size: 10.5px; }
+  .film-row .media {
+    border-radius: 2mm; overflow: hidden; aspect-ratio: 16 / 9; background: #141416;
+  }
+  .film-row .media img { width: 100%; height: 100%; }
+  .film-row .yr { text-align: right; font-size: 10px; color: #8f8e89; padding-top: 1mm; }
+
+  .project {
+    break-inside: avoid; margin: 0 0 5mm; padding-top: 3.5mm;
+    border-top: 1px solid rgba(236,235,231,0.16);
+  }
+  .project-head {
+    display: grid; grid-template-columns: 8mm 1fr auto;
+    gap: 3mm; align-items: baseline; margin-bottom: 2mm;
+  }
+  .project-head .no { color: #c9c8c3; }
+  .project-head h3 { font-size: 15px; }
+  .project-head h3 em {
+    font-style: normal; font-weight: 500; color: #a9a8a3;
+    margin-left: 2mm; font-size: 11px;
+  }
+  .project-head .meta { color: #8f8e89; font-size: 10px; white-space: nowrap; }
+  .project h4 { font-size: 12px; margin: 3mm 0 1.5mm; }
+  .project li { font-size: 10.5px; }
+
+  .shots { display: grid; gap: 2.5mm; margin-top: 3mm; }
+  .shots.one { grid-template-columns: 1fr; }
+  .shots.two { grid-template-columns: 1fr 1fr; }
+  .shots figure { margin: 0; min-width: 0; }
+  .shots .frame {
+    width: 100%; overflow: hidden; border-radius: 2mm; background: #141416;
+  }
+  .shots.wide .frame { aspect-ratio: 16 / 9; }
+  .shots.banner .frame { aspect-ratio: 21 / 9; }
+  .shots.sq .frame { aspect-ratio: 1 / 1; }
+  .shots .frame img { width: 100%; height: 100%; }
+  .shots figcaption {
+    display: flex; justify-content: space-between; gap: 2mm;
+    margin-top: 1.2mm; font-size: 9px; color: #8f8e89; min-height: 3mm;
+  }
+
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; }
+  .gallery figure { margin: 0; break-inside: avoid; min-width: 0; }
+  .gallery .frame {
+    border-radius: 2mm; overflow: hidden; aspect-ratio: 3 / 4; background: #141416;
+  }
+  .gallery .frame img { width: 100%; height: 100%; }
+  .gallery figcaption {
+    display: flex; justify-content: space-between; gap: 2mm;
+    margin-top: 1.2mm; font-size: 9px; color: #8f8e89; min-height: 3mm;
+  }
+
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li {
+    display: grid; grid-template-columns: 28mm 1fr; gap: 3mm;
+    padding: 2.4mm 0; border-top: 1px solid rgba(236,235,231,0.14);
+    break-inside: avoid;
+  }
+  .timeline .yr { color: #8f8e89; font-size: 10px; }
+  .timeline h3 { font-size: 12.5px; }
+  .timeline h3 small { font-weight: 500; color: #8f8e89; margin-left: 1.5mm; }
+  .timeline p { color: #c9c8c3; font-size: 10.5px; margin-top: 0.8mm; }
+
+  .skills {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5mm; margin-top: 3.5mm;
+  }
+  .skills div {
+    border-top: 1px solid rgba(236,235,231,0.16); padding-top: 2mm;
+  }
+  .skills h4 { font-size: 11px; margin-bottom: 1mm; }
+  .skills p { font-size: 10px; color: #a9a8a3; }
+  .edu { margin-top: 3mm; font-size: 10.5px; color: #a9a8a3; }
+
+  .contact {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm;
+    margin-top: 2mm; padding-top: 3mm; border-top: 1px solid rgba(236,235,231,0.14);
+  }
+  .contact dt { font-size: 9px; color: #8f8e89; }
+  .contact dd { margin: 0.5mm 0 0; font-size: 11px; }
+
+  .footnote {
+    margin-top: 5mm; padding-top: 2mm; border-top: 1px solid rgba(236,235,231,0.16);
+    font-size: 9px; color: #6f6e69; display: flex; justify-content: space-between;
+  }
+
+  @media print {
+    html, body { background: #0a0a0b !important; }
+    .sheet, .chunk { background: #0a0a0b !important; }
+    .hero, .film-row, .project, .timeline li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <!-- 1 封面 -->
+  <div class="chunk">
+    <div class="nav">
+      <b>高彤 <span>GAO TONG</span></b>
+      <div class="links"><span>关于</span><span>资产</span><span>项目</span><span>经历</span></div>
+      <span class="talk">联系 ↗</span>
+    </div>
+    <section class="hero">
+      <h1 class="hero-title">
+        <span class="line l1">CHARACTER</span>
+        <span class="line l2">&amp; AI FILM</span>
+      </h1>
+      <img class="hero-figure" src="./素材/hero.png" alt="">
+      <div class="hero-intro">
+        <p>把项目里的角色做成可验收的资产，再沉淀成项目能复用的风格和标准。</p>
+      </div>
+      <p class="corner c-bl">优酷 资产中台<i></i>2023 — 至今</p>
+      <p class="corner c-br">作品与简历<i></i>2026</p>
+    </section>
+  </div>
+
+  <!-- 2 关于 -->
+  <div class="chunk">
+    <section class="sec">
+      <h2>FROM 3A TO AI <small>关于</small></h2>
+      <div class="about-stack">
+        <div class="about-text">
+          <p class="lead">高彤，角色美术 13 年：主机 3A、端游、手游、动漫番剧，到 AI番剧影视</p>
+          <p>从光荣特库摩的主机 3A，到完美世界、趣加的端游与手游，再到优酷的动漫番剧。2025 年在优酷带 12 人资产团队，交付《天幕》《上城之下》两个 PV 的 12 个 S 级核心角色，并把西幻美型和都市写实补进女娲。</p>
+          <p>2026 年转向 AI：纯 AI 交付角色设定、场景和主视觉，并用分镜、资产图和提示词复刻了三条国漫成片。</p>
+        </div>
+        <figure class="about-photo">
+          <div class="frame"><img src="./素材/about.jpg" alt="《天幕》3D 资产模型团队"></div>
+          <figcaption>《天幕》3D 资产模型团队</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <!-- 3 核心能力 -->
+  <div class="chunk">
+    <section class="sec">
+      <h2>WHAT I DO <small>核心能力</small></h2>
+      <div class="cols">
+        <article>
+          <h3>造型与审美</h3>
+          <p>次世代超写实角色全流程：高模、拓扑、PBR 材质、毛发、灯光渲染。</p>
+          <p>按 IP 调性定面部特征、妆容、体型和材质层次，在写实细节与美型风格之间找平衡。</p>
+        </article>
+        <article>
+          <h3>团队与标准</h3>
+          <p>带 12 人资产团队，覆盖角色、材质、场景、道具，从原画阶段介入到宣发交付。按 IP 定色彩、造型和面部，写成 SOP 和成品质检。</p>
+          <p>文档包括服装资产 SOP 白皮书、角色模型与贴图制作标准、打标与入库规范。</p>
+        </article>
+        <article>
+          <h3>AI 生产方法</h3>
+          <p>纯 AI 交付角色设定、场景、主视觉，并写成可验收的提示词规范。</p>
+          <p>3D 白模和构图经验用来约束生成；达芬奇对轨调色收束交付。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- 4 3D 资产 -->
+  <div class="chunk">
+  <section class="sec">
+    <h2>3D ASSET <small>3D 角色资产</small></h2>
+    <p class="note">四类职责角色，不同的思考方向。</p>
+
+    <article class="film-row">
+      <span class="no">(1)</span>
+      <div>
+        <h3>影视美型角色</h3>
+        <p class="sub">《天幕》江眠儿 · 2025</p>
+        <ul>
+          <li>西幻题材、东方长相：在写实细节和美型风格之间定皮肤质感标准。</li>
+          <li>多层薄纱、金属配饰和编发，从高模做到宣传图。</li>
+          <li>单个 S 级角色从约 60 人天压到约 40 人天。</li>
+        </ul>
+      </div>
+      <div class="media"><img src="./素材/a1.jpg" alt=""></div>
+      <span class="yr">影视角色</span>
+    </article>
+
+    <article class="film-row">
+      <span class="no">(2)</span>
+      <div>
+        <h3>超写实标准体</h3>
+        <p class="sub">女娲角色编辑器 · 年龄体</p>
+        <ul>
+          <li>标准体覆盖超写实、都市、东方、卡通四种风格，另有年龄体和体型变体。</li>
+          <li>从青年到老年的男女头部：皱纹、肤色和毛发随年龄变化。</li>
+        </ul>
+      </div>
+      <div class="media"><img src="./素材/a2.jpg" alt=""></div>
+      <span class="yr">数字人</span>
+    </article>
+
+    <article class="film-row">
+      <span class="no">(3)</span>
+      <div>
+        <h3>游戏 CG 角色</h3>
+        <p class="sub">《阿瓦隆之王》· CG 用模型</p>
+        <ul>
+          <li>盔甲金属、皮革、毛领和披风布料的 PBR 材质。</li>
+          <li>把控 CG 角色品质，生产买量视频模型。</li>
+        </ul>
+      </div>
+      <div class="media"><img src="./素材/a3.jpg" alt=""></div>
+      <span class="yr">游戏角色</span>
+    </article>
+
+    <article class="film-row">
+      <span class="no">(4)</span>
+      <div>
+        <h3>AI 美术设计</h3>
+        <p class="sub">角色设定 · 造型方向</p>
+        <ul>
+          <li>用 AI 辅助定角色造型、服装和大体块，再回流到可制作的资产标准。</li>
+          <li>在写实细节与潮流造型之间找可验收的设计方向。</li>
+        </ul>
+      </div>
+      <div class="media"><img src="./素材/a4.jpg?v=2" alt=""></div>
+      <span class="yr">AI 设计</span>
+    </article>
+  </section>
+  </div>
+
+  <!-- 后续连续 -->
+  <div class="chunk">
+  <section class="sec">
+    <h2>SELECTED WORK <small>精选项目</small></h2>
+    <p class="note">图文展开版，不含视频。</p>
+
+    <article class="project">
+      <div class="project-head">
+        <span class="no">(1)</span>
+        <h3>影视角色资产<em>《上城之下》《天幕》</em></h3>
+        <span class="meta">2025 – 2026 · 资产总监</span>
+      </div>
+      <h4>《上城之下》PV</h4>
+      <ul>
+        <li>都市异能题材，主角团 7 套 S 级角色，全组 12 人。3 个月交付 11 个 3D 资产、8 张宣发海报。</li>
+        <li>3D 锁身份：体块、版型、三视图和 PBR 材质把脸和服装结构定死。AI 做成片感：关键帧重绘，迭代宣发图的轮廓光、层次和海报质感。</li>
+        <li>立项阶段就和原画协作，建立「原画—模型—绑定—渲染」验证节点，减少动画阶段的二次修改。</li>
+      </ul>
+      <div class="shots one banner">
+        <figure><div class="frame"><img src="./素材/p_sc.jpg" alt=""></div><figcaption><span>主角团海报 / 角色卡 / 关键帧</span></figcaption></figure>
+      </div>
+      <h4>《天幕》PV</h4>
+      <ul>
+        <li>7 人、2.5 个月：3D 资产 18 个（S 级 4、A 级 1 加 3 个变种、B 级 4、道具 6、场景优化 3），美宣 8 张（人物小传 4 套、氛围长图 4 套）。</li>
+        <li>西幻题材、东方长相：在写实细节和美型风格之间定皮肤质感标准，做成可复用的标准体和风格模板。</li>
+        <li>单人对成品负责，从高模做到宣传图：单个 S 级角色从约 60 人天压到约 40 人天。</li>
+      </ul>
+      <div class="shots one banner">
+        <figure><div class="frame"><img src="./素材/p_tm.jpg" alt=""></div><figcaption><span>宣发海报 / 成片镜头 / 角色设定板</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <span class="no">(2)</span>
+        <h3>女娲角色编辑器<em>资产体系与标准</em></h3>
+        <span class="meta">2023 – 2026 · 资产负责人</span>
+      </div>
+      <ul>
+        <li>对标 MetaHuman 的 UE 角色编辑器。从 0 建古风服装库：用「模型壳」隔离内外层解决换装穿插，定部件拆分、命名和材质 UV 规范。</li>
+        <li>带 4 人驻场组扩库：古风套装预设、配饰、发片组装头发等。</li>
+        <li>写标准：服装资产 SOP 白皮书、S 级服装资产定义、部件打标规范、UE 制作与 Groom 导入流程。</li>
+        <li>标准体覆盖超写实、都市、东方、卡通，另有年龄体和体型变体。项目角色按女娲规范回流：美型拓扑、通用 UV、离线材质，在编辑器里预览妆容和绑定。</li>
+      </ul>
+      <div class="shots one banner">
+        <figure><div class="frame"><img src="./素材/p_nw.jpg" alt=""></div><figcaption><span>服装库 / 拆分入库 / 多风格标准体 / 年龄体</span></figcaption></figure>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-head">
+        <span class="no">(3)</span>
+        <h3>游戏角色资产<em>《阿瓦隆之王》</em></h3>
+        <span class="meta">2019 起 · 趣加 FunPlus</span>
+      </div>
+      <ul>
+        <li>3D 角色负责人。独立负责游戏内日常活动的角色迭代，把控 CG 角色品质，生产买量视频模型。</li>
+        <li>管理外包团队，提升 3D 模块整体品质。</li>
+      </ul>
+      <div class="shots one banner">
+        <figure><div class="frame"><img src="./素材/p_koa.jpg" alt=""></div><figcaption><span>CG 用角色模型 / 游戏内模型</span></figcaption></figure>
+      </div>
+    </article>
+  <article class="project">
+      <div class="project-head">
+        <span class="no">(4)</span>
+        <h3>AI 美术<em>《神明外卖单》《沧海行》《敕封神明》</em></h3>
+        <span class="meta">2026 · 纯 AI 全流程</span>
+      </div>
+      <ul>
+        <li>没有 3D 资产的前提下，交付角色、场景、主视觉和可执行的美术规范。</li>
+        <li>《神明外卖单》：写了项目美术提示词文档，把审美判断变成生产说明书。画风写死，白天与深夜两套光影分开定义。</li>
+        <li>模型分工：GPT Image 2 定构图 → 转线稿 → Nano Banana 成片。后来的人可以按文档出图、按文档验收。</li>
+        <li>《沧海行》《敕封神明》：仙侠和都市异能两个题材，验证这套方法能换世界观。</li>
+      </ul>
+      <div class="shots two wide">
+        <figure><div class="frame"><img src="./素材/p_smwmd.jpg" alt=""></div><figcaption><span>《神明外卖单》</span><span>关键帧 / 场景 / 角色</span></figcaption></figure>
+        <figure><div class="frame"><img src="./素材/p_chx.jpg" alt=""></div><figcaption><span>《沧海行》《敕封神明》</span><span>主视觉 / 角色矩阵</span></figcaption></figure>
+      </div>
+    </article>
+
+    </section>
+
+  <section class="sec">
+    <h2>CHARACTER GALLERY <small>角色</small></h2>
+    <div class="gallery">
+      <figure><div class="frame"><img src="./素材/g1.jpg" alt=""></div><figcaption><span>都市风格标准体</span><span>女娲</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g2.jpg" alt=""></div><figcaption><span>上城之下</span><span>2025</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g4.jpg" alt=""></div><figcaption><span>天幕</span><span>2025</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g5.jpg" alt=""></div><figcaption><span>上城之下 · 苏北</span><span>2025</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g3.jpg" alt=""></div><figcaption><span>年龄体</span><span>女娲</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g6.jpg" alt=""></div><figcaption><span>敕封神明</span><span>2026</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g7.jpg" alt=""></div><figcaption><span>上城之下 关键帧</span><span>2026</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g8.jpg" alt=""></div><figcaption><span>上城之下 关键帧</span><span>2026</span></figcaption></figure>
+      <figure><div class="frame"><img src="./素材/g9.jpg" alt=""></div><figcaption><span>年龄体</span><span>女娲</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>CAREER <small>工作经历</small></h2>
+    <ol class="timeline">
+      <li><span class="yr">2023 — 至今</span><div><h3>优酷 <small>资产中台</small></h3><p>女娲角色编辑器3D资产体系搭建 → 番剧3D资产总监 → AI 美术制作；《天幕》《上城之下》PV 资产；《神明外卖单》等纯 AI 美术；国漫 AI 复刻成片。</p></div></li>
+      <li><span class="yr">2019</span><div><h3>趣加 FunPlus <small>阿瓦隆之王项目组</small></h3><p>3D 角色负责人。游戏内活动迭代、CG 角色品质把控、买量视频模型、外包团队管理。</p></div></li>
+      <li><span class="yr">2017</span><div><h3>巴别时代 <small>TVR</small></h3><p>《放开那三国 3》3D 角色，用 PBR 材质迭代模型；PlayStation 首发 VR 项目模型。</p></div></li>
+      <li><span class="yr">2015</span><div><h3>完美世界 <small>美术中台研发中心</small></h3><p>《诛仙世界 OL》《笑傲江湖》《最终兵器》。</p></div></li>
+      <li><span class="yr">2013</span><div><h3>光荣特库摩</h3><p>PS 端 3A 游戏：《真三国无双》《战国 BASARA》《死或生》《零》。</p></div></li>
+    </ol>
+    <div class="skills">
+      <div><h4>模型与雕刻</h4><p>Maya、3ds Max、Softimage、ZBrush</p></div>
+      <div><h4>材质与贴图</h4><p>Substance Painter、Substance Designer、Photoshop</p></div>
+      <div><h4>引擎与渲染</h4><p>UE5、KeyShot、Marmoset Toolbag</p></div>
+      <div><h4>AI 图像</h4><p>Nano Banana、GPT Image 2、Midjourney</p></div>
+      <div><h4>后期与其他</h4><p>达芬奇、After Effects、Cursor</p></div>
+      <div><h4>教育</h4><p>北京印刷学院 · 动画艺术专业</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2>LET'S TALK <small>联系</small></h2>
+    <dl class="contact">
+      <div><dt>电话</dt><dd>13466607786</dd></div>
+      <div><dt>邮箱</dt><dd>gtwudi@126.com</dd></div>
+      <div><dt>所在地</dt><dd>北京</dd></div>
+    </dl>
+  </section>
+
+  <div class="footnote">
+    <span>高彤 · 作品与简历 PDF</span>
+    <span>2026</span>
+  </div>
+  </div>
+
+</div>
+</body>
+</html>
