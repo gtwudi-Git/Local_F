@@ -1,5 +1,4 @@
 ﻿name: Deploy GitHub Pages
-# rerun: 2026-12-06T22:08:37.6658537+08:00
 on:
   push:
     branches: [main]
@@ -19,11 +18,23 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Prepare site bundle
+        run: |
+          mkdir -p _site
+          rsync -a --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude '_site' \
+            --exclude 'wrangler.jsonc' \
+            --exclude 'deploy-oss.ps1' \
+            --exclude 'website.xml' \
+            --exclude '.assetsignore' \
+            ./ _site/
+          touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
-
