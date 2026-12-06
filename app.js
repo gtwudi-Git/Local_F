@@ -362,6 +362,8 @@ var siteEditable = false;
 
   hideDeletedImages();
   if (!document.documentElement.classList.contains('print-ready')) {
+    stampLightboxSources();
+    setupImageLightbox();
     if (siteEditable) setupImageTuner();
     else setupViewLayout();
     if (strip) setupGalleryAutoScroll(strip);
@@ -372,6 +374,232 @@ var siteEditable = false;
     flowReady = true;
   });
 })();
+
+function lightboxTargets() {
+  return document.querySelectorAll([
+    '#assets .film-row > img',
+    '#work .row-body img',
+    '#gallery .strip img'
+  ].join(','));
+}
+
+function stampLightboxSources() {
+  // 展示仍用 素材/ 裁切图；浮窗优先用 素材/full/ 的 2K 原图
+  var fullNames = {
+    'a1.jpg': 1, 'a2.jpg': 1, 'a3.jpg': 1, 'a4.jpg': 1,
+    'g1.jpg': 1, 'g2.jpg': 1, 'g3.jpg': 1, 'g4.jpg': 1, 'g5.jpg': 1,
+    'g6.jpg': 1, 'g7.jpg': 1, 'g8.jpg': 1, 'g9.jpg': 1,
+    'tm_v1.jpg': 1, 'tm_v2.jpg': 1, 'tm_v3.jpg': 1, 'tm_v4.jpg': 1,
+    'p_sc.jpg': 1, 'p_tm.jpg': 1, 'p_koa.jpg': 1, 'p_smwmd.jpg': 1, 'p_chx.jpg': 1,
+    'p_nw.jpg': 1, 'p_nw_1.jpg': 1, 'p_nw_2.jpg': 1, 'p_nw_3.jpg': 1
+  };
+  lightboxTargets().forEach(function (img) {
+    if (img.getAttribute('data-full-src')) return;
+    var src = img.getAttribute('src') || '';
+    if (!src || src.indexOf('blob:') === 0) return;
+    var clean = src.split('?')[0];
+    var name = clean.split('/').pop();
+    if (fullNames[name]) {
+      img.setAttribute('data-full-src', './素材/full/' + name + '?v=1');
+    } else {
+      img.setAttribute('data-full-src', src);
+    }
+  });
+}
+
+function setupImageLightbox() {
+  if (document.getElementById('lightbox')) return;
+
+  var root = document.createElement('div');
+  root.id = 'lightbox';
+  root.className = 'lightbox';
+  root.hidden = true;
+  root.setAttribute('role', 'dialog');
+  root.setAttribute('aria-modal', 'true');
+  root.setAttribute('aria-label', '图片预览');
+  root.innerHTML = ''
+    + '<button type="button" class="lightbox-close" aria-label="关闭">×</button>'
+    + '<div class="lightbox-stage"><img class="lightbox-img" alt=""></div>'
+    + '<div class="lightbox-tools" role="toolbar" aria-label="缩放">'
+    +   '<button type="button" class="lightbox-zoom-out" aria-label="缩小">−</button>'
+    +   '<button type="button" class="lightbox-zoom-reset" aria-label="重置缩放">100%</button>'
+    +   '<button type="button" class="lightbox-zoom-in" aria-label="放大">+</button>'
+    + '</div>';
+  document.body.appendChild(root);
+
+  var stage = root.querySelector('.lightbox-stage');
+  var fullImg = root.querySelector('.lightbox-img');
+  var closeBtn = root.querySelector('.lightbox-close');
+  var zoomInBtn = root.querySelector('.lightbox-zoom-in');
+  var zoomOutBtn = root.querySelector('.lightbox-zoom-out');
+  var zoomResetBtn = root.querySelector('.lightbox-zoom-reset');
+  var lastFocus = null;
+  var drag = null;
+  var scale = 1;
+  var tx = 0;
+  var ty = 0;
+  var pan = null;
+  var minScale = 0.5;
+  var maxScale = 5;
+  var step = 0.25;
+
+  function applyZoom() {
+    fullImg.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    zoomResetBtn.textContent = Math.round(scale * 100) + '%';
+    root.classList.toggle('is-zoomed', scale > 1.01);
+  }
+
+  function setZoom(next, aroundX, aroundY) {
+    var prev = scale;
+    scale = Math.max(minScale, Math.min(maxScale, next));
+    if (aroundX != null && aroundY != null && prev > 0) {
+      var rect = stage.getBoundingClientRect();
+      var cx = aroundX - (rect.left + rect.width / 2);
+      var cy = aroundY - (rect.top + rect.height / 2);
+      var k = scale / prev;
+      tx = cx - (cx - tx) * k;
+      ty = cy - (cy - ty) * k;
+    }
+    if (scale <= 1) {
+      scale = Math.min(scale, 1);
+      tx = 0;
+      ty = 0;
+    }
+    applyZoom();
+  }
+
+  function resetZoom() {
+    scale = 1;
+    tx = 0;
+    ty = 0;
+    applyZoom();
+  }
+
+  function open(src, alt) {
+    if (!src) return;
+    lastFocus = document.activeElement;
+    fullImg.removeAttribute('src');
+    fullImg.alt = alt || '';
+    fullImg.src = src;
+    resetZoom();
+    root.hidden = false;
+    document.body.classList.add('lightbox-open');
+    closeBtn.focus();
+  }
+
+  function close() {
+    if (root.hidden) return;
+    root.hidden = true;
+    document.body.classList.remove('lightbox-open');
+    fullImg.removeAttribute('src');
+    resetZoom();
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      try { lastFocus.focus(); } catch (e) {}
+    }
+  }
+
+  function fullSrcOf(img) {
+    return img.getAttribute('data-full-src')
+      || ((img.getAttribute('src') || '').indexOf('blob:') === 0 ? '' : (img.getAttribute('src') || ''))
+      || img.currentSrc
+      || '';
+  }
+
+  function isLightboxImage(img) {
+    if (!img || img.tagName !== 'IMG') return false;
+    if (img.classList.contains('img-removed')) return false;
+    if (img.closest('.thumbs')) return false;
+    if (img.closest('#assets .film-row') && img.parentElement && img.parentElement.classList.contains('film-row')) return true;
+    if (img.closest('#work .row-body')) return true;
+    if (img.closest('#gallery .strip')) return true;
+    return false;
+  }
+
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('img-edit') || document.body.classList.contains('img-crop')) return;
+    if (!root.hidden) {
+      if (e.target === root || e.target === stage || e.target === closeBtn) {
+        e.preventDefault();
+        close();
+        return;
+      }
+      if (e.target.closest && e.target.closest('.lightbox-tools')) return;
+    }
+    var img = e.target && e.target.closest ? e.target.closest('img') : null;
+    if (!isLightboxImage(img)) return;
+    if (drag && drag.moved) return;
+    e.preventDefault();
+    open(fullSrcOf(img), img.alt || '');
+  });
+
+  zoomInBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setZoom(scale + step);
+  });
+  zoomOutBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setZoom(scale - step);
+  });
+  zoomResetBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    resetZoom();
+  });
+
+  stage.addEventListener('wheel', function (e) {
+    if (root.hidden) return;
+    e.preventDefault();
+    var delta = e.deltaY > 0 ? -step : step;
+    setZoom(scale + delta, e.clientX, e.clientY);
+  }, { passive: false });
+
+  fullImg.addEventListener('pointerdown', function (e) {
+    if (root.hidden || e.button !== 0 || scale <= 1.01) return;
+    e.preventDefault();
+    e.stopPropagation();
+    pan = { x: e.clientX, y: e.clientY, ox: tx, oy: ty };
+    try { fullImg.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  fullImg.addEventListener('pointermove', function (e) {
+    if (!pan) return;
+    tx = pan.ox + (e.clientX - pan.x);
+    ty = pan.oy + (e.clientY - pan.y);
+    applyZoom();
+  });
+  fullImg.addEventListener('pointerup', function () { pan = null; });
+  fullImg.addEventListener('pointercancel', function () { pan = null; });
+
+  document.addEventListener('pointerdown', function (e) {
+    var img = e.target && e.target.closest ? e.target.closest('img') : null;
+    if (!isLightboxImage(img)) { drag = null; return; }
+    drag = { x: e.clientX, y: e.clientY, moved: false };
+  }, true);
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (Math.abs(e.clientX - drag.x) > 8 || Math.abs(e.clientY - drag.y) > 8) drag.moved = true;
+  }, true);
+  document.addEventListener('pointerup', function () {
+    setTimeout(function () { drag = null; }, 0);
+  }, true);
+
+  document.addEventListener('keydown', function (e) {
+    if (root.hidden) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    } else if (e.key === '+' || e.key === '=') {
+      e.preventDefault();
+      setZoom(scale + step);
+    } else if (e.key === '-' || e.key === '_') {
+      e.preventDefault();
+      setZoom(scale - step);
+    } else if (e.key === '0') {
+      e.preventDefault();
+      resetZoom();
+    }
+  });
+
+  fullImg.addEventListener('click', function (e) { e.stopPropagation(); });
+}
 
 function setupGalleryAutoScroll(strip) {
   if (!strip || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
