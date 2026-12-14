@@ -1671,11 +1671,15 @@ function packTunedFlow(root) {
     if (stackWaiting) return;
     var placed = [];
     var hasRest = false;
+    var sawRest = false;
+    var interleaved = false;
     Array.prototype.forEach.call(stack.children, function (el) {
       var placedImg = el.tagName === 'IMG' || el.classList.contains('added-block') || el.classList.contains('added-shot');
       var img = el.tagName === 'IMG' ? el : (placedImg && el.querySelector ? el.querySelector('img') : null);
       var ir = img && !img.classList.contains('img-removed') ? img.getBoundingClientRect() : null;
       if (placedImg && ir && ir.height > 2) {
+        // 图中间夹了视频/其它块时不能绝对定位，否则中间会留黑洞、内容被挤到下面
+        if (sawRest) interleaved = true;
         placed.push({
           el: el,
           img: img,
@@ -1685,10 +1689,11 @@ function packTunedFlow(root) {
           height: ir.height
         });
       } else if (el.getBoundingClientRect().height > 2) {
+        sawRest = true;
         hasRest = true;
       }
     });
-    if (!placed.length) return;
+    if (!placed.length || interleaved) return;
     var visualBottom = 0;
     var lead = null;
     placed.forEach(function (p) {
