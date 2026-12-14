@@ -366,6 +366,10 @@ section { padding-top: clamp(80px, 11vw, 170px); }
   border-radius: 10px;
   background: #141416;
 }
+.vids-1 video[src*="v_sc_pv"] {
+  aspect-ratio: 1920 / 816;
+  background: #111;
+}
 
 /* ---------- gallery ---------- */
 .strip {
